@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>SEOUL & BUSAN · 春日韓旅手帖 2027.03.20 – 03.27</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: 日系雜誌襯線與無襯線字體 + 韓文清晰字體 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FAF8F5',
+            sand: '#F3EFEA',
+            card: '#FFFFFF',
+            hairline: '#E6DFD5',
+            ink: '#2C2A29',
+            slateink: '#6E6A66',
+            muted: '#9A948D',
+            persimmon: '#C86D51',
+            'persimmon-light': '#F9EDE9',
+            sage: '#5E826B',
+            'sage-light': '#EBF2EE',
+            indigo: '#4A6B82',
+            'indigo-light': '#EBF0F4',
+            ochre: '#B8894A',
+            'ochre-light': '#F7F1E6'
+          },
+          fontFamily: {
+            serif: ['"Noto Serif TC"', 'serif'],
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+            kr: ['"Noto Sans KR"', '"Noto Sans TC"', 'sans-serif'],
+            num: ['"Plus Jakarta Sans"', '"Noto Sans TC"', 'sans-serif']
+          },
+          boxShadow: {
+            zine: '0 4px 20px -2px rgba(44, 42, 41, 0.04)',
+            float: '0 8px 28px -4px rgba(44, 42, 41, 0.08)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* 日系溫潤紙張質感微紋理 */
+    body {
+      background-color: #FAF8F5;
+      color: #2C2A29;
+      font-family: 'Noto Sans TC', sans-serif;
+      background-image: radial-gradient(rgba(44, 42, 41, 0.035) 1px, transparent 0);
+      background-size: 20px 20px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* 隱藏橫向捲軸但保留滑動功能 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* 雜誌風細線分隔與過場 */
+    .tab-panel {
+      animation: fadeIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* 自訂日系勾選框動畫 */
+    .custom-checkbox {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      border: 1.5px solid #C5BDB3;
+      border-radius: 6px;
+      background-color: #FFFFFF;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.18s ease;
+      flex-shrink: 0;
+    }
+    .custom-checkbox:checked {
+      background-color: #5E826B;
+      border-color: #5E826B;
+    }
+    .custom-checkbox:checked::after {
+      content: '';
+      width: 5px;
+      height: 10px;
+      border: solid white;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+      margin-bottom: 2px;
+    }
+
+    /* 韓文複製按鈕微互動 */
+    .kr-chip:active {
+      transform: scale(0.97);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-persimmon/20 selection:text-ink">
+
+  <!-- Toast 提示訊息 (取代 alert) -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div class="bg-ink text-paper px-4 py-2.5 rounded-full shadow-float text-xs sm:text-sm font-medium flex items-center gap-2 border border-white/10">
+      <span id="toast-icon" class="text-persimmon">✓</span>
+      <span id="toast-msg">已複製韓文地名</span>
+    </div>
+  </div>
+
+  <!-- 頂部日系雜誌刊頭 Header -->
+  <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 pt-3.5 pb-2">
+      <!-- 刊頭眉標 -->
+      <div class="flex items-center justify-between text-[11px] tracking-[0.18em] text-slateink uppercase font-num mb-1">
+        <span>SPRING TRAVEL ZINE · VOL. 27</span>
+        <span class="bg-sand px-2 py-0.5 rounded text-ink font-medium">8 DAYS 7 NIGHTS</span>
+      </div>
+
+      <!-- 主標題與城市標籤 -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-1.5 pb-2.5">
+        <div>
+          <h1 class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-ink flex items-center gap-2">
+            <span>SEOUL &amp; BUSAN</span>
+            <span class="text-persimmon font-normal text-lg">·</span>
+            <span>春日韓旅手帖</span>
+          </h1>
+        </div>
+        <div class="flex items-center gap-2 text-xs text-slateink font-num">
+          <span class="font-semibold text-ink">2027.03.20 (六) – 03.27 (六)</span>
+          <span class="text-hairline">|</span>
+          <span class="inline-flex items-center gap-1 text-indigo font-medium">首爾 4 晚</span>
+          <span class="text-muted">➔</span>
+          <span class="inline-flex items-center gap-1 text-sage font-medium">釜山 3 晚</span>
+        </div>
+      </div>
+
+      <!-- 四大主分頁導覽列 -->
+      <nav class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pt-1 pb-1" role="tablist">
+        <button onclick="switchMainTab('itinerary')" id="tab-btn-itinerary"
+          class="main-tab-btn active flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all bg-ink text-paper shadow-sm">
+          <span>🗓️</span>
+          <span>每日行程</span>
+        </button>
+        <button onclick="switchMainTab('todo')" id="tab-btn-todo"
+          class="main-tab-btn flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all bg-sand/80 text-slateink hover:bg-sand hover:text-ink">
+          <span>✍️</span>
+          <span>行前待辦</span>
+          <span id="todo-badge" class="ml-0.5 px-1.5 py-0.2 rounded-full text-[10px] font-num bg-persimmon/15 text-persimmon font-semibold">0</span>
+        </button>
+        <button onclick="switchMainTab('packing')" id="tab-btn-packing"
+          class="main-tab-btn flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all bg-sand/80 text-slateink hover:bg-sand hover:text-ink">
+          <span>🧳</span>
+          <span>行李清單</span>
+          <span id="packing-badge" class="ml-0.5 px-1.5 py-0.2 rounded-full text-[10px] font-num bg-sage/15 text-sage font-semibold">0%</span>
+        </button>
+        <button onclick="switchMainTab('tips')" id="tab-btn-tips"
+          class="main-tab-btn flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all bg-sand/80 text-slateink hover:bg-sand hover:text-ink">
+          <span>🧭</span>
+          <span>實用錦囊＆韓文卡</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 主內容區 -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-7">
+
+    <!-- ==================== 分頁 1：每日行程 ==================== -->
+    <section id="panel-itinerary" class="tab-panel space-y-5">
+      <!-- 住宿速覽卡片 -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="bg-card border border-hairline rounded-2xl p-3.5 shadow-zine flex items-start justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-1.5 text-[11px] font-semibold tracking-wider text-indigo uppercase mb-1">
+              <span class="w-2 h-2 rounded-full bg-indigo"></span>
+              <span>SEOUL STAY · 3/20 – 3/24 (4晚)</span>
+            </div>
+            <p class="font-serif font-bold text-sm sm:text-base text-ink">首爾車站周邊 Hotel</p>
+            <p class="text-xs text-slateink mt-0.5">離首爾車站 (<span class="font-kr">서울역</span>) 走路約 8 分鐘</p>
+          </div>
+          <button onclick="copyKorean('서울역', '首爾車站')" class="kr-chip shrink-0 px-2.5 py-1.5 rounded-lg bg-indigo-light text-indigo text-xs font-kr font-medium hover:bg-indigo/15 transition flex items-center gap-1" title="複製韓文地名">
+            <span>서울역</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+          </button>
+        </div>
+
+        <div class="bg-card border border-hairline rounded-2xl p-3.5 shadow-zine flex items-start justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-1.5 text-[11px] font-semibold tracking-wider text-sage uppercase mb-1">
+              <span class="w-2 h-2 rounded-full bg-sage"></span>
+              <span>BUSAN STAY · 3/24 – 3/27 (3晚)</span>
+            </div>
+            <p class="font-serif font-bold text-sm sm:text-base text-ink">Haerium Hotel (<span class="font-kr">해리움호텔</span>)</p>
+            <p class="text-xs text-slateink mt-0.5">離海雲臺車站 (<span class="font-kr">해운대역</span>) 走路約 3 分鐘</p>
+          </div>
+          <button onclick="copyKorean('해리움호텔', 'Haerium Hotel')" class="kr-chip shrink-0 px-2.5 py-1.5 rounded-lg bg-sage-light text-sage text-xs font-kr font-medium hover:bg-sage/15 transition flex items-center gap-1" title="複製韓文飯店名">
+            <span>해리움호텔</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- 日期快速篩選膠囊列 -->
+      <div class="bg-card border border-hairline rounded-2xl p-2 shadow-zine">
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="day-filter-bar">
+          <button onclick="filterDay('all')" data-day="all" class="day-pill active px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap bg-ink text-paper transition">全部 8 天</button>
+          <button onclick="filterDay('d1')" data-day="d1" class="day-pill px-3 py-1.5 rounded-xl text-xs font-num font-medium whitespace-nowrap text-slateink hover:bg-sand transition">3/20 (六)</button>
+          <button onclick="filterDay('d2')" data-day="d2" class="day-pill px-3 py-1.5 rounded-xl text-xs font-num font-medium whitespace-nowrap text-slateink hover:bg-sand transition">3/21 (日)</button>
+          <button onclick="filterDay('d3')" data-day="d3" class="day-pill px-3 py-1.5 rounded-xl text-xs font-num font-medium whitespace-nowrap text-slateink hover:bg-sand transition">3/22 (一)</button>
+          <button onclick="filterDay('d4')" data-day="d4" class="day-pill px-3 py-1.5 rounded-xl text-xs font-num font-medium whitespace-nowrap text-slateink hover:bg-sand transition">3/23 (二)</button>
+          <button onclick="filterDay('d5')" data-day="d5" class="day-pill px-3 py-1.5 rounded-xl text-xs font-num font-medium whitespace-nowrap text-slateink hover:bg-sand transition">3/24 (三)</button>
+          <button onclick="filterDay('d6')" data-day="d6" class="day-pill px-3 py-1.5 rounded-xl text-xs font-num font-medium whitespace-nowrap text-slateink hover:bg-sand transition">3/25 (四)</button>
+          <button onclick="filterDay('d7')" data-day="d7" class="day-pill px-3 py-1.5 rounded-xl text-xs font-num font-medium whitespace-nowrap text-slateink hover:bg-sand transition">3/26 (五)</button>
+          <button onclick="filterDay('d8')" data-day="d8" class="day-pill px-3 py-1.5 rounded-xl text-xs font-num font-medium whitespace-nowrap text-slateink hover:bg-sand transition">3/27 (六)</button>
+        </div>
+      </div>
+
+      <!-- 提示小語 -->
+      <div class="flex items-center justify-between text-xs text-slateink px-1">
+        <span>💡 點擊任一 <span class="inline-block px-1.5 py-0.5 rounded bg-sand text-ink font-kr text-[11px]">韓文標籤</span> 即可一鍵複製，直接貼上 Naver Map 導航！</span>
+      </div>
+
+      <!-- 每日行程卡片容器 -->
+      <div id="itinerary-list" class="space-y-5"></div>
+    </section>
+
+    <!-- ==================== 分頁 2：行前待辦 (可新增/編輯/刪除/勾選) ==================== -->
+    <section id="panel-todo" class="tab-panel hidden space-y-5">
+      <!-- 頂部進度與控制列 -->
+      <div class="bg-card border border-hairline rounded-2xl p-4 sm:p-5 shadow-zine">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-hairline">
+          <div>
+            <span class="text-[11px] font-num tracking-widest text-persimmon uppercase font-semibold">PRE-TRIP CHECKLIST</span>
+            <h2 class="font-serif text-lg sm:text-xl font-bold text-ink mt-0.5">行前須完成事項</h2>
+            <p class="text-xs text-slateink mt-0.5">可自由新增、點擊文字修改或刪除項目，進度會自動儲存在手機/電腦瀏覽器中。</p>
+          </div>
+          <div class="flex items-center gap-2 self-start sm:self-center">
+            <span id="todo-summary-text" class="text-xs font-num font-semibold px-3 py-1.5 rounded-full bg-sand text-ink">已完成 0 / 0</span>
+            <button onclick="resetTodos()" class="text-xs text-muted hover:text-persimmon underline underline-offset-4 px-2 py-1 transition" title="恢復預設清單">
+              重設預設
+            </button>
+          </div>
+        </div>
+
+        <!-- 新增待辦表單 -->
+        <form onsubmit="handleAddTodo(event)" class="mt-4 flex flex-col sm:flex-row gap-2">
+          <select id="new-todo-tag" class="px-3 py-2.5 rounded-xl bg-paper border border-hairline text-xs font-medium text-ink focus:outline-none focus:border-persimmon">
+            <option value="證件簽證">🛂 證件簽證</option>
+            <option value="交通票券">🚄 交通票券</option>
+            <option value="網路金融">💳 網路金融</option>
+            <option value="App準備">📱 App準備</option>
+            <option value="其他備忘" selected>📌 其他備忘</option>
+          </select>
+          <input id="new-todo-input" type="text" placeholder="輸入新的行前待辦事項（例如：預約餐廳、買旅平險...）" required
+            class="flex-1 px-3.5 py-2.5 rounded-xl bg-paper border border-hairline text-sm text-ink placeholder:text-muted focus:outline-none focus:border-persimmon" />
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-persimmon text-white text-sm font-medium hover:bg-persimmon/90 active:scale-[0.98] transition shrink-0 shadow-sm">
+            ＋ 新增項目
+          </button>
+        </form>
+
+        <!-- 狀態篩選列 -->
+        <div class="flex items-center gap-2 mt-4 pt-3 border-t border-hairline/70">
+          <button onclick="setTodoFilter('all')" id="todo-filter-all" class="todo-filter-btn px-3 py-1 rounded-lg text-xs font-medium bg-ink text-paper">全部</button>
+          <button onclick="setTodoFilter('pending')" id="todo-filter-pending" class="todo-filter-btn px-3 py-1 rounded-lg text-xs font-medium bg-sand text-slateink hover:text-ink">未完成</button>
+          <button onclick="setTodoFilter('done')" id="todo-filter-done" class="todo-filter-btn px-3 py-1 rounded-lg text-xs font-medium bg-sand text-slateink hover:text-ink">已完成</button>
+        </div>
+      </div>
+
+      <!-- 待辦清單列表 -->
+      <div id="todo-list" class="space-y-2.5"></div>
+    </section>
+
+    <!-- ==================== 分頁 3：行李必帶物品 ==================== -->
+    <section id="panel-packing" class="tab-panel hidden space-y-5">
+      <!-- 行李準備進度卡片 -->
+      <div class="bg-card border border-hairline rounded-2xl p-4 sm:p-5 shadow-zine">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+          <div>
+            <span class="text-[11px] font-num tracking-widest text-sage uppercase font-semibold">PACKING ESSENTIALS · MARCH SPRING</span>
+            <h2 class="font-serif text-lg sm:text-xl font-bold text-ink mt-0.5">行李必帶物品清單</h2>
+            <p class="text-xs text-slateink mt-0.5">點擊項目即可畫線標記「已裝箱」，不再誤刪！回程收行李時可一鍵全部取消畫線重新核對。</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 self-start sm:self-center">
+            <button onclick="toggleHidePacked()" id="btn-hide-packed" class="text-xs px-3 py-1.5 rounded-xl bg-sand text-ink hover:bg-hairline font-medium transition">
+              👁️ 隱藏已打包
+            </button>
+            <button onclick="uncheckAllPacking()" class="text-xs px-3 py-1.5 rounded-xl bg-persimmon-light text-persimmon hover:bg-persimmon hover:text-white font-medium transition" title="將所有項目取消畫線，方便回程重新打包檢查">
+              ↺ 全部取消畫線
+            </button>
+          </div>
+        </div>
+
+        <!-- 進度條 -->
+        <div class="space-y-1.5">
+          <div class="flex justify-between text-xs font-num font-medium">
+            <span class="text-slateink">打包完成度</span>
+            <span id="packing-progress-text" class="text-sage font-bold">已打包 0 / 0 項 (0%)</span>
+          </div>
+          <div class="w-full h-2.5 bg-sand rounded-full overflow-hidden">
+            <div id="packing-progress-bar" class="h-full bg-sage rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- 新增自訂行李項目 -->
+        <form onsubmit="handleAddPacking(event)" class="mt-4 pt-4 border-t border-hairline flex flex-col sm:flex-row gap-2">
+          <select id="new-pack-cat" class="px-3 py-2.5 rounded-xl bg-paper border border-hairline text-xs font-medium text-ink focus:outline-none focus:border-sage">
+            <option value="證件與金融">🛂 證件與金融</option>
+            <option value="電子與網卡">🔌 電子與網卡</option>
+            <option value="衣物與3月底保暖">🧥 衣物與3月底保暖</option>
+            <option value="洗漱與常備藥">🧴 洗漱與常備藥</option>
+            <option value="韓國旅行神物">✨ 韓國旅行神物</option>
+          </select>
+          <input id="new-pack-input" type="text" placeholder="新增自訂行李物品（例如：隱形眼鏡、拍立得...）" required
+            class="flex-1 px-3.5 py-2.5 rounded-xl bg-paper border border-hairline text-sm text-ink placeholder:text-muted focus:outline-none focus:border-sage" />
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-sage text-white text-sm font-medium hover:bg-sage/90 active:scale-[0.98] transition shrink-0 shadow-sm">
+            ＋ 加入行李
+          </button>
+        </form>
+      </div>
+
+      <!-- 分類行李卡片區 -->
+      <div id="packing-categories" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- ==================== 分頁 4：實用錦囊＆韓文隨身卡 ==================== -->
+    <section id="panel-tips" class="tab-panel hidden space-y-6">
+      <!-- 1. 韓文隨身溝通卡 (一鍵複製給司機/店員看) -->
+      <div class="bg-card border border-hairline rounded-2xl p-4 sm:p-5 shadow-zine">
+        <div class="mb-4">
+          <span class="text-[11px] font-num tracking-widest text-persimmon uppercase font-semibold">SURVIVAL KOREAN PHRASES</span>
+          <h2 class="font-serif text-lg sm:text-xl font-bold text-ink mt-0.5">韓文隨身溝通卡（點擊可複製或放大給店員看）</h2>
+          <p class="text-xs text-slateink mt-0.5">在餐廳點餐、結帳退稅、搭計程車時直接點擊卡片即可複製或放大顯示。</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="phrase-cards"></div>
+      </div>
+
+      <!-- 2. 韓國自由行重要貼士（我幫你補充的關鍵提醒） -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- 卡片 A：韓國飛安與出入境規定 -->
+        <div class="bg-card border border-hairline rounded-2xl p-4 sm:p-5 shadow-zine space-y-2.5">
+          <div class="flex items-center gap-2 text-persimmon font-semibold text-xs tracking-wider uppercase">
+            <span>✈️</span>
+            <span>飛安與入境重要新規</span>
+          </div>
+          <h3 class="font-serif font-bold text-base text-ink">行動電源、暖暖包與電子入境卡</h3>
+          <ul class="text-xs sm:text-sm text-slateink space-y-2 leading-relaxed list-disc pl-4">
+            <li><strong class="text-ink">行動電源規定：</strong>嚴禁託運！必須隨身攜帶上機，機身須清楚標示 Wh 容量（100Wh 以下免申請），建議放入透明夾鏈袋或貼絕緣膠帶，且航程中禁止使用行動電源充電。</li>
+            <li><strong class="text-ink">暖暖包禁止託運：</strong>從韓國搭機回台時，所有暖暖包（手握式、貼式）一律<strong class="text-persimmon">禁止放託運行李</strong>，僅能隨身手提攜帶。</li>
+            <li><strong class="text-ink">電子入境卡 (e-Arrival Card)：</strong>出發前 72 小時內上網免費填報，抵達韓國通關時更快速；K-ETA 請於出發前 1 個月再次確認 2027 年最新豁免公告。</li>
+          </ul>
+        </div>
+
+        <!-- 卡片 B：釜山 PASS 48H 實戰攻略 -->
+        <div class="bg-card border border-hairline rounded-2xl p-4 sm:p-5 shadow-zine space-y-2.5">
+          <div class="flex items-center gap-2 text-sage font-semibold text-xs tracking-wider uppercase">
+            <span>🎟️</span>
+            <span>VISIT BUSAN PASS 攻略</span>
+          </div>
+          <h3 class="font-serif font-bold text-base text-ink">48 小時版時間軸與觀光巴士兌換</h3>
+          <ul class="text-xs sm:text-sm text-slateink space-y-2 leading-relaxed list-disc pl-4">
+            <li><strong class="text-ink">最佳啟用時機：</strong>建議買 <strong class="text-sage">48 小時版</strong>，於 <strong class="text-ink">3/25 早上 11:00</strong> 進 Skyline Luge 滑坡車刷卡啟用，可用到 3/27 早上 11:00，完美涵蓋滑坡車、釜山樂天世界、海岸列車、X the SKY 以及 <strong class="text-ink">3/26 早上的 Spa Land</strong>！</li>
+            <li><strong class="text-ink">觀光巴士兌換提醒：</strong>不用特地跑去釜山站 2F 櫃台！電子版 PASS 可在要搭乘當天，直接於「海雲臺海水浴場站」上車時向司機兌換一日券（限當天有效）。</li>
+            <li><strong class="text-ink">海岸列車預約：</strong>使用 PASS 搭乘海雲臺海岸列車需先至「松亭站」售票處現場兌換指定班次實體票。</li>
+          </ul>
+        </div>
+
+        <!-- 卡片 C：退稅與支付技巧 -->
+        <div class="bg-card border border-hairline rounded-2xl p-4 sm:p-5 shadow-zine space-y-2.5">
+          <div class="flex items-center gap-2 text-indigo font-semibold text-xs tracking-wider uppercase">
+            <span>💳</span>
+            <span>退稅、換匯與消費貼士</span>
+          </div>
+          <h3 class="font-serif font-bold text-base text-ink">護照隨身帶！現場退稅最省事</h3>
+          <ul class="text-xs sm:text-sm text-slateink space-y-2 leading-relaxed list-disc pl-4">
+            <li><strong class="text-ink">單筆滿 15,000 韓元即可退稅：</strong>樂天超市首爾站店、明洞 Olive Young 旗艦店、海雲臺 DAVICH 眼鏡行結帳時，直接出示<strong class="text-ink">護照正本</strong>即可現場扣除稅額（即時退稅）。</li>
+            <li><strong class="text-ink">現金與刷卡分配：</strong>廣藏市場、望遠市場、海雲臺傳統市場小吃攤與 T-money 加值只收韓元現金；百貨、餐廳、Olive Young、眼鏡行皆可直接刷海外高回饋信用卡（建議選韓元結帳）。</li>
+          </ul>
+        </div>
+
+        <!-- 卡片 D：韓國在地生活與交通 -->
+        <div class="bg-card border border-hairline rounded-2xl p-4 sm:p-5 shadow-zine space-y-2.5">
+          <div class="flex items-center gap-2 text-ochre font-semibold text-xs tracking-wider uppercase">
+            <span>🗺️</span>
+            <span>導航、叫車與住宿環保規定</span>
+          </div>
+          <h3 class="font-serif font-bold text-base text-ink">出發前必知在地小細節</h3>
+          <ul class="text-xs sm:text-sm text-slateink space-y-2 leading-relaxed list-disc pl-4">
+            <li><strong class="text-ink">導航勿用 Google Maps：</strong>在韓國請全程使用 <strong class="text-ink">Naver Map</strong>（可切換簡體中文介面，直接貼上本手帖複製的韓文店名最準確）。</li>
+            <li><strong class="text-ink">叫車 App：</strong>推薦 <strong class="text-ink">Kakao T</strong> 或 <strong class="text-ink">Uber</strong>，3～4 人短程分攤比搭地鐵還輕鬆，選擇「現場付款 (Pay to driver)」可用現金或實體卡結帳。</li>
+            <li><strong class="text-ink">飯店不提供牙刷牙膏：</strong>韓國政府規定飯店不得免費提供一次性牙刷、牙膏與刮鬍刀，請務必自行攜帶。</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 3. 行程所有韓文地名總表 (快速檢索複製區) -->
+      <div class="bg-card border border-hairline rounded-2xl p-4 sm:p-5 shadow-zine">
+        <div class="mb-3">
+          <span class="text-[11px] font-num tracking-widest text-indigo uppercase font-semibold">NAVER MAP QUICK DIRECTORY</span>
+          <h2 class="font-serif text-lg font-bold text-ink mt-0.5">全行程韓文地名一鍵複製總表</h2>
+        </div>
+        <div id="all-locations-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="border-t border-hairline bg-sand/50 mt-10 py-6 px-4 text-center">
+    <p class="font-serif text-xs text-ink tracking-wider">SEOUL &amp; BUSAN SPRING JOURNEY · 2027</p>
+    <p class="text-[11px] text-muted mt-1">願這趟春日旅程充滿美味烤肉、海風夕陽與剛剛好的人間煙火氣。</p>
+  </footer>
+
+  <!-- 韓文大字報檢視彈窗 (方便在韓國直接把手機螢幕秀給司機或店員看) -->
+  <div id="kr-modal" onclick="closeKrModal()" class="fixed inset-0 z-50 bg-ink/60 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="bg-paper border border-hairline rounded-3xl max-w-md w-full p-6 shadow-float text-center space-y-4">
+      <div class="text-xs font-num tracking-widest text-persimmon uppercase font-semibold">SHOW TO DRIVER / STAFF</div>
+      <p id="modal-zh" class="text-sm text-slateink font-medium"></p>
+      <p id="modal-kr" class="font-kr text-2xl sm:text-3xl font-bold text-ink leading-snug py-3 px-4 bg-card rounded-2xl border border-hairline select-all"></p>
+      <div class="flex gap-2 pt-2">
+        <button onclick="copyModalKr()" class="flex-1 py-2.5 rounded-xl bg-ink text-paper text-sm font-medium hover:bg-ink/90 transition">複製韓文</button>
+        <button onclick="closeKrModal()" class="px-5 py-2.5 rounded-xl bg-sand text-ink text-sm font-medium hover:bg-hairline transition">關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== 1. 行程資料庫 (完整保留使用者指定地點、韓文與補充貼士) ====================
+    const ITINERARY_DATA = [
+      {
+        id: 'd1',
+        dayNum: 'DAY 01',
+        date: '3/20 (六)',
+        city: 'SEOUL',
+        cityLabel: '首爾',
+        themeColor: 'indigo',
+        title: '首爾啟程 · 飯店安頓與樂天超市深夜採買',
+        stay: '首爾車站附近 Hotel（離首爾車站 서울역 走路 8 分鐘）',
+        events: [
+          {
+            time: '18:00',
+            tag: '抵達入住',
+            title: '抵達首爾 Hotel，先去飯店放東西、辦理入住',
+            desc: '從仁川/金浦機場搭乘機場快線 AREX 直達首爾站，步行約 8 分鐘至飯店放行李。',
+            places: [{ zh: '首爾車站', kr: '서울역' }]
+          },
+          {
+            time: '晚上',
+            tag: '自由覓食',
+            title: '首爾站周邊隨意吃',
+            desc: '剛抵達不想跑遠，首爾站周邊有許多道地部隊鍋、雪濃湯、炸雞或連鎖韓式料理可輕鬆解決第一餐。',
+            places: []
+          },
+          {
+            time: '購物',
+            tag: '即時退稅',
+            title: '樂天超市 ZETTAPLEX 首爾站店（可退稅）',
+            desc: '營業至 24:00！先買好這幾天要吃的草莓、香蕉牛奶、海苔、零食與伴手禮，結帳出示護照可直接現場退稅，買完直接走回飯店放超省力。',
+            places: [{ zh: '樂天超市首爾站店', kr: '롯데마트 제타플렉스 서울역점' }]
+          }
+        ]
+      },
+      {
+        id: 'd2',
+        dayNum: 'DAY 02',
+        date: '3/21 (日)',
+        city: 'SEOUL',
+        cityLabel: '首爾',
+        themeColor: 'indigo',
+        title: '弘大文青散步 · 延南洞 / 漢江與望遠市場',
+        stay: '首爾車站附近 Hotel',
+        events: [
+          {
+            time: '中午',
+            tag: '必吃美食',
+            title: '豬腳（豬腳小姐 弘大本店）',
+            desc: '招牌蒜味豬腳附贈大盆新鮮沙拉與熱騰騰辣湯刀削麵。建議 12:00 開門第一輪入座，免排隊吃得最從容！',
+            places: [{ zh: '豬腳小姐 弘大本店', kr: '미쓰족발 홍대본점' }]
+          },
+          {
+            time: '下午',
+            tag: '二選一散步',
+            title: '1️⃣ 延南洞 (연남동) 或 2️⃣ 汝矣島漢江公園 (여의도한강)',
+            desc: '【選項 1️⃣ 延南洞】京義線林蔭道公園漫步、紅磚老宅與質感咖啡廳、文創選物店與韓國獨立設計師小店（從弘大散步過去最順路）。\n【選項 2️⃣ 汝矣島漢江公園】用便利商店泡麵機煮一碗「漢江泡麵」，吹風散步（3月下旬江邊風偏涼，記得帶防風外套）。',
+            places: [
+              { zh: '延南洞', kr: '연남동' },
+              { zh: '汝矣島漢江公園', kr: '여의도한강공원' }
+            ]
+          },
+          {
+            time: '晚上',
+            tag: '市場＋夜逛',
+            title: '望遠市場小吃巡禮 ＋ 弘大商圈夜逛',
+            desc: '⚠️ 傳統市場約 19:00–20:00 陸續收攤，建議 17:30 前抵達望遠市場吃「棒槌手工刀削麵」與「勳勳糖餅」，之後再走回弘大主街逛平價衣服與拍貼機！',
+            places: [
+              { zh: '望遠市場', kr: '망원시장' },
+              { zh: '棒槌手工刀削麵', kr: '홍두깨손칼국수' },
+              { zh: '勳勳糖餅', kr: '훈훈호떡' },
+              { zh: '弘大商圈', kr: '홍대거리' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'd3',
+        dayNum: 'DAY 03',
+        date: '3/22 (一)',
+        city: 'SEOUL',
+        cityLabel: '首爾',
+        themeColor: 'indigo',
+        title: '明洞美妝潮牌掃貨 · 經典烤肉與濃郁湯飯',
+        stay: '首爾車站附近 Hotel',
+        note: '商圈逛街優先推薦：【明洞】 > 【弘大】 >>> 【新村】（首爾站搭車到明洞僅 5 分鐘，買完大包小包可先提回飯店放！）',
+        events: [
+          {
+            time: '中午',
+            tag: '烤肉吃到飽',
+            title: '烤肉（荒謬的生肉 明洞店）',
+            desc: '厚切五花肉＋大醬湯無限續，11:30 剛開門去免排隊，中午吃烤肉下午剛好靠逛街消化。',
+            places: [{ zh: '荒謬的生肉 明洞店', kr: '엉터리생고기 명동점' }]
+          },
+          {
+            time: '下午',
+            tag: '主力採購',
+            title: '明洞商圈 / Noon Square — 龍鬚糖、Olive Young 美妝、衣服',
+            desc: '集中火力掃貨 Olive Young 旗艦店美妝、Marithe / emis / Mardi 潮牌服飾與伴手禮龍鬚糖，結帳記得帶護照現場退稅。',
+            places: [
+              { zh: '明洞 Noon Square', kr: '눈스퀘어' },
+              { zh: 'Olive Young 明洞旗艦店', kr: '올리브영 명동타운' },
+              { zh: '明洞主街', kr: '명동거리' }
+            ]
+          },
+          {
+            time: '晚上',
+            tag: '暖胃晚餐',
+            title: '馬鈴薯排骨湯 或 神仙雪濃湯（明洞店）',
+            desc: '逛累了在明洞直接享用大塊入味的馬鈴薯排骨湯，或清甜醇厚的神仙雪濃湯；若還有餘力可再轉往弘大或新村感受夜生活。',
+            places: [
+              { zh: '明洞馬鈴薯排骨湯', kr: '명동집' },
+              { zh: '神仙雪濃湯 明洞店', kr: '신선설농탕 명동점' },
+              { zh: '新村商圈', kr: '신촌거리' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'd4',
+        dayNum: 'DAY 04',
+        date: '3/23 (二)',
+        city: 'SEOUL',
+        cityLabel: '首爾',
+        themeColor: 'indigo',
+        title: '廣藏市場道地小吃 · 東大門設計與購物',
+        stay: '首爾車站附近 Hotel（今晚整理行李準備明早搭 KTX 南下）',
+        events: [
+          {
+            time: '中午',
+            tag: '傳統市場',
+            title: '廣藏市場 美食全制霸',
+            desc: '必吃清單：母女麻藥飯卷、元祖裸飯捲、廣藏糖餅、現煎綠豆煎餅、辣炒年糕，敢嘗試生食的話別錯過經典「生章魚＋生牛肉」拼盤！（記得備妥韓元現金）',
+            places: [
+              { zh: '廣藏市場', kr: '광장시장' },
+              { zh: '母女麻藥飯卷', kr: '모녀김밥' },
+              { zh: '元祖裸飯捲', kr: '원조누드김밥' }
+            ]
+          },
+          {
+            time: '下午',
+            tag: '設計＋逛街',
+            title: '東大門現代百貨 ＋ 東大門設計廣場 DDP',
+            desc: '先參觀流線未來感建築 DDP 拍照看展，再到對面的「現代 City Outlet 東大門店」與 Doota Mall 吹冷氣逛韓國設計師品牌（註：東大門綜合市場主要賣布料飾品材料且 18:00 關門）。',
+            places: [
+              { zh: '東大門現代百貨', kr: '현대시티아울렛 동대문점' },
+              { zh: '東大門設計廣場 DDP', kr: '동대문디자인플라자' },
+              { zh: '東大門綜合市場', kr: '동대문종합시장' }
+            ]
+          },
+          {
+            time: '晚上',
+            tag: '自由安排',
+            title: '東大門周邊隨意吃（順路推薦）',
+            desc: '推薦順美家幸福醬蟹、東廟馬鈴薯排骨湯或八色五花肉；若想體驗韓式搓澡，搭地鐵 1 站即達「SPAREX 東廟汗蒸幕」。',
+            places: [
+              { zh: '順美家幸福醬蟹', kr: '순미네행복게장' },
+              { zh: 'SPAREX 東廟汗蒸幕', kr: '스파렉스 동묘점' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'd5',
+        dayNum: 'DAY 05',
+        date: '3/24 (三)',
+        city: 'BUSAN',
+        cityLabel: '釜山',
+        themeColor: 'sage',
+        title: '南下港都海雲臺 · 驗光配鏡與海濱夜色',
+        stay: 'Haerium Hotel (해리움호텔) — 離海雲臺車站走路 3 分鐘',
+        events: [
+          {
+            time: '13:00-15:00',
+            tag: '移動入住',
+            title: '搭乘 KTX 抵達釜山 ➔ 入住 Haerium Hotel',
+            desc: '上午從首爾站搭 KTX 至釜山站（約 2.5–2.8 小時），轉乘地鐵或計程車前往海雲臺辦理入住放行李。',
+            places: [
+              { zh: '釜山站', kr: '부산역' },
+              { zh: '海雲臺車站', kr: '해운대역' },
+              { zh: 'Haerium Hotel', kr: '해리움호텔' }
+            ]
+          },
+          {
+            time: '下午',
+            tag: '快速配鏡',
+            title: '眼鏡行 DAVICH Optical（海雲臺海水浴場入口店）',
+            desc: '韓國配眼鏡效率高且款式多，現場專業驗光約 30–60 分鐘即可取件，結帳記得出示護照辦理退稅。',
+            places: [{ zh: 'DAVICH 眼鏡海雲臺店', kr: '다비치안경 해운대해수욕장입구점' }]
+          },
+          {
+            time: '晚上',
+            tag: '釜山PASS提醒',
+            title: '海雲臺海理團路晚餐 ＆ 釜山 PASS 兌換貼士',
+            desc: '💡【重要省時提醒】若買實體卡釜山 PASS，可在釜山站 2F「VISIT BUSAN PASS 官方櫃台」領取；若是電子版「釜山觀光巴士一日票」，等 3/25 或 3/26 要搭當天直接在「海雲臺海水浴場站」上車向司機兌換即可（一日票限兌換當天有效，千萬別 3/24 晚上提早換唷！）。',
+            places: [{ zh: '海理團路', kr: '해리단길' }]
+          }
+        ]
+      },
+      {
+        id: 'd6',
+        dayNum: 'DAY 06',
+        date: '3/25 (四)',
+        city: 'BUSAN',
+        cityLabel: '釜山',
+        themeColor: 'sage',
+        title: '機張海岸全攻略 · 海岸列車夕陽與百萬夜景',
+        stay: 'Haerium Hotel (해리움호텔)',
+        note: '🎟️ 建議今日上午啟用「Visit Busan Pass 48小時版」，一路用到 3/26 早上 Spa Land 完美回本！',
+        events: [
+          {
+            time: '早上',
+            tag: '山海＋競速',
+            title: '海東龍宮寺 ＋ Skyline Luge Busan 滑坡車',
+            desc: '先參訪建在海邊懸崖上的壯麗古寺「海東龍宮寺」（免費），接著步行至對面玩「Skyline Luge 滑坡車」（刷釜山 PASS 免費體驗）。',
+            places: [
+              { zh: '海東龍宮寺', kr: '해동용궁사' },
+              { zh: 'Skyline Luge 釜山', kr: '스카이라인 루지 부산' }
+            ]
+          },
+          {
+            time: '下午',
+            tag: '樂園＋列車',
+            title: '釜山樂天世界 ＋ 海雲臺海岸列車（松亭站 ➔ 尾浦站）',
+            desc: '下午先在「釜山樂天世界」拍照玩設施（刷 PASS 入場），約 16:30 搭車至「松亭站」搭乘海岸列車往「尾浦站」欣賞海上日落（用 PASS 兌換車票）。',
+            places: [
+              { zh: '釜山樂天世界', kr: '롯데월드 어드벤처 부산' },
+              { zh: '海雲臺海岸列車 松亭站', kr: '해운대블루라인파크 송정정거장' },
+              { zh: '海雲臺海岸列車 尾浦站', kr: '해운대블루라인파크 미포정거장' }
+            ]
+          },
+          {
+            time: '晚上',
+            tag: '海鮮＋夜景',
+            title: '海鮮晚餐（청사랑 / 동백집 / 秀敏家）＋ 釜山 X the SKY',
+            desc: '尾浦下車後享用豐盛海鮮鍋飯（청사랑、동백집）或至清沙浦吃「秀敏家烤貝」，飯後登上 100 樓「釜山 X the SKY」看無敵海雲臺夜景（刷 PASS 入場）。',
+            places: [
+              { zh: '청사랑 海鮮餐廳', kr: '청사랑' },
+              { zh: '동백집 釜山店', kr: '동백집' },
+              { zh: '秀敏家烤貝', kr: '수민이네' },
+              { zh: '釜山 X the SKY', kr: '부산 엑스 더 스카이' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'd7',
+        dayNum: 'DAY 07',
+        date: '3/26 (五)',
+        city: 'BUSAN',
+        cityLabel: '釜山',
+        themeColor: 'sage',
+        title: '五星級 Spa Land 汗蒸幕 · 廣安里海邊烤貝',
+        stay: 'Haerium Hotel (해리움호텔)',
+        events: [
+          {
+            time: '早上',
+            tag: '奢華汗蒸幕',
+            title: '汗蒸幕 Spa Land（新世界百貨 Centum City 店）',
+            desc: '刷釜山 PASS 免費入場 4 小時！體驗多種主題汗蒸房、戶外足浴，別忘了在裡面吃碗現煮泡麵、烤雞蛋與甜米露（식혜）。',
+            places: [{ zh: 'Spa Land 汗蒸幕', kr: '스파랜드 신세계백화점 센텀시티점' }]
+          },
+          {
+            time: '下午',
+            tag: '市場＋海灘',
+            title: '海雲臺傳統市場 ＋ 海雲臺海灘散步',
+            desc: '回海雲臺逛傳統市場吃現煎黑糖餅、盲鰻、辣炒年糕與魚板，接著到海雲臺沙灘吹風看海鷗。',
+            places: [
+              { zh: '海雲臺傳統市場', kr: '해운대 전통시장' },
+              { zh: '海雲臺海水浴場', kr: '해운대해수욕장' }
+            ]
+          },
+          {
+            time: '晚上',
+            tag: '海邊烤貝',
+            title: '廣安里海水浴場（海邊炭火烤貝 ＋ 廣安大橋夜景）',
+            desc: '搭地鐵至廣安站散步至海灘，面對閃耀燈光的廣安大橋大啖海邊炭火烤貝（조개구이），浪漫度滿分！',
+            places: [
+              { zh: '廣安里海水浴場', kr: '광안리해수욕장' },
+              { zh: '廣安里烤貝街', kr: '광안리 조개구이' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'd8',
+        dayNum: 'DAY 08',
+        date: '3/27 (六)',
+        city: 'BUSAN',
+        cityLabel: '釜山',
+        themeColor: 'sage',
+        title: '西面豬肉湯飯 · 地下街最後血拚與烤腸收尾',
+        stay: '滿載而歸返程',
+        events: [
+          {
+            time: '早上',
+            tag: '釜山靈魂美食',
+            title: '退房寄放行李 ➔ 豬肉湯飯（秀英本家豬肉湯飯）',
+            desc: '退房後建議將行李帶至「西面站」大型置物櫃寄放（轉乘去金海機場或釜山站最順路），接著在西面豬肉湯飯一條街享用濃郁暖胃的秀英本家豬肉湯飯。',
+            places: [
+              { zh: '西面站', kr: '서면역' },
+              { zh: '秀英本家豬肉湯飯', kr: '수영본가돼지국밥' }
+            ]
+          },
+          {
+            time: '下午',
+            tag: '最後血拚',
+            title: '西面地下街大血拚 ＋ 田浦咖啡街',
+            desc: '在綿延的西面地下街掃貨平價韓裝、飾品與美妝，逛累了可順步走進旁邊文青感十足的田浦咖啡街喝杯手沖咖啡。',
+            places: [
+              { zh: '西面地下街', kr: '서면지하도상가 서면몰' },
+              { zh: '田浦咖啡街', kr: '전포카페거리' }
+            ]
+          },
+          {
+            time: '晚上',
+            tag: '完美壓軸',
+            title: '烤腸大餐（소장님 양곱창구이전문 / 막창꽃필무렵）',
+            desc: '用外脆內香、油脂迷人的韓式烤牛小腸/豬大腸為 8 天 7 夜畫下完美句點，餐後領取行李前往機場或車站返程！',
+            places: [
+              { zh: '소장님 烤牛腸專門店', kr: '소장님 양곱창구이전문' },
+              { zh: '막창꽃필무렵 烤大腸', kr: '막창꽃필무렵' }
+            ]
+          }
+        ]
+      }
+    ];
+
+    // ==================== 2. 預設行前待辦事項 ====================
+    const DEFAULT_TODOS = [
+      { id: 't1', tag: '證件簽證', text: '確認護照效期（出發日算起需有 6 個月以上效期）', done: false },
+      { id: 't2', tag: '證件簽證', text: '確認 2027 年韓國 K-ETA 最新規定（若無延長免簽需於出發前 72 小時上官網申請）', done: false },
+      { id: 't3', tag: '證件簽證', text: '填寫韓國電子入境卡 e-Arrival Card（出發前 72 小時內於官網免費填報）', done: false },
+      { id: 't4', tag: '交通票券', text: '訂購 3/24 上午「首爾站 ➔ 釜山站」KTX 高鐵車票（出發前 1 個月開放預訂）', done: false },
+      { id: 't5', tag: '交通票券', text: '購買 Visit Busan Pass 釜山通行證（推薦買 48 小時版，3/25 早上啟用）', done: false },
+      { id: 't6', tag: '網路金融', text: '購買韓國上網 eSIM / SIM 卡（建議挑選附韓國門號方案，方便餐廳候位排隊）', done: false },
+      { id: 't7', tag: '網路金融', text: '兌換適量韓元現金（廣藏市場、望遠市場、海雲臺市場小吃與 T-money 加值使用）', done: false },
+      { id: 't8', tag: '其他備忘', text: '投保海外旅遊平安險 ＋ 旅遊不便險', done: false },
+      { id: 't9', tag: 'App準備', text: '下載必備 App：Naver Map、Kakao T、Papago 翻譯、Visit Busan Pass App', done: false },
+      { id: 't10', tag: 'App準備', text: '截圖存好首爾飯店與釜山 Haerium Hotel 的「韓文地址與電話」', done: false }
+    ];
+
+    // ==================== 3. 預設行李清單 ====================
+    const DEFAULT_PACKING = [
+      // 證件與金融
+      { id: 'p1', cat: '證件與金融', text: '護照正本（現場退稅必備，務必隨身帶！）', packed: false },
+      { id: 'p2', cat: '證件與金融', text: '身分證 ＆ 健保卡', packed: false },
+      { id: 'p3', cat: '證件與金融', text: '台幣 ＆ 韓元現金（廣藏/望遠市場小吃攤收現金）', packed: false },
+      { id: 'p4', cat: '證件與金融', text: '海外高回饋實體信用卡（至少 2 張不同發卡組織）', packed: false },
+      { id: 'p5', cat: '證件與金融', text: '電子機票、飯店訂房確認單、KTX 車票憑證截圖', packed: false },
+      { id: 'p6', cat: '證件與金融', text: 'T-money / WOWPASS 交通卡', packed: false },
+      // 電子與網卡
+      { id: 'p7', cat: '電子與網卡', text: '行動電源（⚠️ 須標示 Wh 容量、嚴禁託運、必須隨身攜帶）', packed: false },
+      { id: 'p8', cat: '電子與網卡', text: '韓國雙圓孔轉接頭（220V 兩圓腳插頭，建議帶 2 個）', packed: false },
+      { id: 'p9', cat: '電子與網卡', text: '手機充電線 ＆ 多孔 USB 充電器', packed: false },
+      { id: 'p10', cat: '電子與網卡', text: '韓國上網 eSIM QR Code 截圖或實體網卡 ＋ SIM 卡針', packed: false },
+      // 衣物與3月底保暖
+      { id: 'p11', cat: '衣物與3月底保暖', text: '防風外套或輕羽絨（漢江公園、海雲臺/廣安里夜晚海風冷）', packed: false },
+      { id: 'p12', cat: '衣物與3月底保暖', text: '洋蔥式穿搭上衣（長袖薄針織、大學T、內搭發熱衣）', packed: false },
+      { id: 'p13', cat: '衣物與3月底保暖', text: '好走的運動鞋 / 休閒鞋（每天步數 1.5–2 萬步起跳）', packed: false },
+      { id: 'p14', cat: '衣物與3月底保暖', text: '換洗衣物 ＆ 貼身衣物', packed: false },
+      { id: 'p15', cat: '衣物與3月底保暖', text: '乾淨襪子（Spa Land 汗蒸幕與部分韓式餐廳需脫鞋）', packed: false },
+      { id: 'p16', cat: '衣物與3月底保暖', text: '太陽眼鏡 ＆ 遮陽帽（海岸列車、白天拍照好用）', packed: false },
+      // 洗漱與常備藥
+      { id: 'p17', cat: '洗漱與常備藥', text: '牙刷 ＆ 牙膏（⚠️ 韓國環保法規飯店不免費提供一次性牙刷牙膏）', packed: false },
+      { id: 'p18', cat: '洗漱與常備藥', text: '個人常備藥（腸胃藥、止痛藥、暈車藥 — 吃生章魚/海鮮備用）', packed: false },
+      { id: 'p19', cat: '洗漱與常備藥', text: '高保濕乳液 ＆ 護唇膏（3 月韓國空氣非常乾燥）', packed: false },
+      { id: 'p20', cat: '洗漱與常備藥', text: '洗面乳、卸妝用品 ＆ 個人保養品', packed: false },
+      // 韓國旅行神物
+      { id: 'p21', cat: '韓國旅行神物', text: '輕便折疊購物袋（樂天超市、Olive Young 掃貨必備）', packed: false },
+      { id: 'p22', cat: '韓國旅行神物', text: '暖暖包（⚠️ 回程韓國機場規定所有暖暖包皆禁止託運，須手提）', packed: false },
+      { id: 'p23', cat: '韓國旅行神物', text: '夾鏈袋 / 壓縮收納袋（裝戰利品與液體保養品防漏）', packed: false },
+      { id: 'p24', cat: '韓國旅行神物', text: '輕便摺疊雨傘', packed: false }
+    ];
+
+    // ==================== 4. 實用韓文隨身卡資料 ====================
+    const PHRASES_DATA = [
+      { zh: '請載我去這裡（給計程車司機看）', kr: '기사님, 여기로 가주세요.', sub: 'Gisanim, yeogiro gajuseyo.' },
+      { zh: '請幫我辦理退稅（結帳出示護照時）', kr: '택스 리펀 해주세요.', sub: 'Taekseu ripeon haejuseyo.' },
+      { zh: '我們有 3 位（餐廳候位/入座時）', kr: '세 명이에요.', sub: 'Se myeong-ieyo.' },
+      { zh: '請不要放太辣 / 做微辣就好', kr: '안 맵게 해주세요.', sub: 'An maepge haejuseyo.' },
+      { zh: '請給我水 / 濕紙巾', kr: '물하고 물티슈 좀 주세요.', sub: 'Mulhago multisyu jom juseyo.' },
+      { zh: '請問洗手間在哪裡？', kr: '화장실이 어디예요?', sub: 'Hwajangsiri eodiyeyo?' },
+      { zh: '我要刷卡結帳', kr: '카드로 계산할게요.', sub: 'Kadeuro gyesanhalgeyo.' },
+      { zh: '真的非常好吃，謝謝！', kr: '정말 맛있어요. 감사합니다!', sub: 'Jeongmal masisseoyo. Gamsahamnida!' }
+    ];
+
+    // ==================== 狀態管理與 LocalStorage ====================
+    const STORAGE_KEYS = {
+      TODOS: 'kr_zine_2027_todos_v1',
+      PACKING: 'kr_zine_2027_packing_v1'
+    };
+
+    let todos = JSON.parse(localStorage.getItem(STORAGE_KEYS.TODOS)) || JSON.parse(JSON.stringify(DEFAULT_TODOS));
+    let packing = JSON.parse(localStorage.getItem(STORAGE_KEYS.PACKING)) || JSON.parse(JSON.stringify(DEFAULT_PACKING));
+    let currentDayFilter = 'all';
+    let currentTodoFilter = 'all';
+    let editingTodoId = null;
+    let hidePackedItems = false;
+
+    function saveTodos() {
+      localStorage.setItem(STORAGE_KEYS.TODOS, JSON.stringify(todos));
+      updateBadges();
+    }
+
+    function savePacking() {
+      localStorage.setItem(STORAGE_KEYS.PACKING, JSON.stringify(packing));
+      updateBadges();
+    }
+
+    // ==================== Toast 提示與剪貼簿複製 ====================
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-msg');
+      toastMsg.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-3');
+      }, 2200);
+    }
+
+    function fallbackCopyText(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+      } catch (err) {
+        console.error('Copy failed', err);
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function copyKorean(krText, label = '') {
+      fallbackCopyText(krText);
+      showToast(`已複製：${krText}${label ? ` (${label})` : ''}`);
+    }
+
+    // ==================== 韓文大字報彈窗 ====================
+    let currentModalKr = '';
+    function openKrModal(zh, kr) {
+      currentModalKr = kr;
+      document.getElementById('modal-zh').textContent = zh;
+      document.getElementById('modal-kr').textContent = kr;
+      const modal = document.getElementById('kr-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeKrModal() {
+      const modal = document.getElementById('kr-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function copyModalKr() {
+      copyKorean(currentModalKr);
+    }
+
+    // ==================== 主分頁切換 ====================
+    function switchMainTab(tabName) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`panel-${tabName}`).classList.remove('hidden');
+
+      document.querySelectorAll('.main-tab-btn').forEach(btn => {
+        btn.classList.remove('bg-ink', 'text-paper', 'shadow-sm');
+        btn.classList.add('bg-sand/80', 'text-slateink');
+      });
+
+      const activeBtn = document.getElementById(`tab-btn-${tabName}`);
+      activeBtn.classList.remove('bg-sand/80', 'text-slateink');
+      activeBtn.classList.add('bg-ink', 'text-paper', 'shadow-sm');
+    }
+
+    // ==================== 渲染每日行程 ====================
+    function filterDay(dayId) {
+      currentDayFilter = dayId;
+      document.querySelectorAll('.day-pill').forEach(pill => {
+        if (pill.dataset.day === dayId) {
+          pill.classList.add('bg-ink', 'text-paper');
+          pill.classList.remove('text-slateink', 'hover:bg-sand');
+        } else {
+          pill.classList.remove('bg-ink', 'text-paper');
+          pill.classList.add('text-slateink', 'hover:bg-sand');
+        }
+      });
+      renderItinerary();
+    }
+
+    function renderItinerary() {
+      const container = document.getElementById('itinerary-list');
+      const filtered = currentDayFilter === 'all'
+        ? ITINERARY_DATA
+        : ITINERARY_DATA.filter(d => d.id === currentDayFilter);
+
+      container.innerHTML = filtered.map(day => {
+        const isBusan = day.themeColor === 'sage';
+        const badgeBg = isBusan ? 'bg-sage-light text-sage border-sage/20' : 'bg-indigo-light text-indigo border-indigo/20';
+        const dotColor = isBusan ? 'bg-sage' : 'bg-indigo';
+
+        const eventsHtml = day.events.map((ev, idx) => {
+          const isLast = idx === day.events.length - 1;
+          const placesHtml = ev.places && ev.places.length > 0
+            ? `<div class="flex flex-wrap gap-1.5 mt-2.5">
+                ${ev.places.map(p => `
+                  <button onclick="copyKorean('${p.kr.replace(/'/g, "\\'")}', '${p.zh.replace(/'/g, "\\'")}')"
+                    class="kr-chip inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-sand/80 hover:bg-persimmon-light text-ink hover:text-persimmon border border-hairline text-xs transition group"
+                    title="點擊複製韓文至 Naver Map">
+                    <span class="text-[11px] text-slateink group-hover:text-persimmon/80">${p.zh}</span>
+                    <span class="font-kr font-medium">${p.kr}</span>
+                    <svg class="w-3 h-3 text-muted group-hover:text-persimmon shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                    </svg>
+                  </button>
+                `).join('')}
+              </div>`
+            : '';
+
+          return `
+            <div class="relative pl-6 sm:pl-7 ${isLast ? '' : 'pb-5 border-l border-hairline'} ml-2">
+              <span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full ${dotColor} ring-4 ring-card"></span>
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                <span class="font-num text-xs font-bold text-ink bg-sand px-2 py-0.5 rounded">${ev.time}</span>
+                <span class="text-[11px] font-medium text-persimmon bg-persimmon-light px-2 py-0.5 rounded">${ev.tag}</span>
+              </div>
+              <h4 class="font-bold text-sm sm:text-base text-ink leading-snug">${ev.title}</h4>
+              <p class="text-xs sm:text-sm text-slateink mt-1 leading-relaxed whitespace-pre-line">${ev.desc}</p>
+              ${placesHtml}
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <article class="bg-card border border-hairline rounded-2xl p-4 sm:p-6 shadow-zine">
+            <!-- 卡片標頭 -->
+            <div class="flex flex-wrap items-start justify-between gap-2 pb-4 mb-4 border-b border-hairline">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="font-num text-xs font-bold tracking-wider px-2.5 py-0.5 rounded-full border ${badgeBg}">
+                    ${day.dayNum} · ${day.cityLabel}
+                  </span>
+                  <span class="font-num text-sm font-bold text-ink">${day.date}</span>
+                </div>
+                <h3 class="font-serif text-lg sm:text-xl font-bold text-ink mt-1.5">${day.title}</h3>
+              </div>
+              <div class="text-xs text-slateink bg-paper px-3 py-1.5 rounded-xl border border-hairline flex items-center gap-1.5">
+                <span>🏠</span>
+                <span>${day.stay}</span>
+              </div>
+            </div>
+
+            ${day.note ? `
+              <div class="mb-4 px-3.5 py-2.5 rounded-xl bg-ochre-light border border-ochre/20 text-xs text-ink leading-relaxed">
+                ${day.note}
+              </div>
+            ` : ''}
+
+            <!-- 時間軸事件 -->
+            <div class="pt-1">
+              ${eventsHtml}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // ==================== 渲染與操作行前待辦 ====================
+    function setTodoFilter(filter) {
+      currentTodoFilter = filter;
+      ['all', 'pending', 'done'].forEach(f => {
+        const btn = document.getElementById(`todo-filter-${f}`);
+        if (f === filter) {
+          btn.classList.add('bg-ink', 'text-paper');
+          btn.classList.remove('bg-sand', 'text-slateink');
+        } else {
+          btn.classList.remove('bg-ink', 'text-paper');
+          btn.classList.add('bg-sand', 'text-slateink');
+        }
+      });
+      renderTodos();
+    }
+
+    function handleAddTodo(e) {
+      e.preventDefault();
+      const input = document.getElementById('new-todo-input');
+      const tagSelect = document.getElementById('new-todo-tag');
+      const text = input.value.trim();
+      if (!text) return;
+
+      todos.unshift({
+        id: 't_' + Date.now(),
+        tag: tagSelect.value,
+        text: text,
+        done: false
+      });
+      input.value = '';
+      saveTodos();
+      renderTodos();
+      showToast('已新增行前待辦項目');
+    }
+
+    function toggleTodo(id) {
+      const item = todos.find(t => t.id === id);
+      if (item) {
+        item.done = !item.done;
+        saveTodos();
+        renderTodos();
+      }
+    }
+
+    function deleteTodo(id) {
+      todos = todos.filter(t => t.id !== id);
+      if (editingTodoId === id) editingTodoId = null;
+      saveTodos();
+      renderTodos();
+      showToast('已刪除該待辦項目');
+    }
+
+    function startEditTodo(id) {
+      editingTodoId = id;
+      renderTodos();
+      const inputEl = document.getElementById(`edit-input-${id}`);
+      if (inputEl) {
+        inputEl.focus();
+        inputEl.setSelectionRange(inputEl.value.length, inputEl.value.length);
+      }
+    }
+
+    function saveEditTodo(id) {
+      const inputEl = document.getElementById(`edit-input-${id}`);
+      if (inputEl) {
+        const newText = inputEl.value.trim();
+        if (newText) {
+          const item = todos.find(t => t.id === id);
+          if (item) item.text = newText;
+          saveTodos();
+          showToast('已更新待辦內容');
+        }
+      }
+      editingTodoId = null;
+      renderTodos();
+    }
+
+    function cancelEditTodo() {
+      editingTodoId = null;
+      renderTodos();
+    }
+
+    function resetTodos() {
+      todos = JSON.parse(JSON.stringify(DEFAULT_TODOS));
+      editingTodoId = null;
+      saveTodos();
+      renderTodos();
+      showToast('已恢復為預設行前待辦清單');
+    }
+
+    function renderTodos() {
+      const container = document.getElementById('todo-list');
+      const doneCount = todos.filter(t => t.done).length;
+      document.getElementById('todo-summary-text').textContent = `已完成 ${doneCount} / ${todos.length}`;
+
+      const filtered = todos.filter(t => {
+        if (currentTodoFilter === 'pending') return !t.done;
+        if (currentTodoFilter === 'done') return t.done;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-card border border-hairline rounded-2xl p-8 text-center text-sm text-muted">
+            目前這個分類下沒有待辦事項 ✨
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => {
+        const isEditing = editingTodoId === item.id;
+        return `
+          <div class="bg-card border border-hairline rounded-2xl p-3.5 sm:px-4 shadow-zine flex items-start sm:items-center justify-between gap-3 transition ${item.done ? 'opacity-70 bg-paper/70' : ''}">
+            <div class="flex items-start sm:items-center gap-3 flex-1 min-w-0">
+              <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleTodo('${item.id}')" class="custom-checkbox mt-0.5 sm:mt-0" />
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-2 mb-0.5">
+                  <span class="text-[10px] font-medium px-2 py-0.5 rounded bg-sand text-slateink">${item.tag}</span>
+                </div>
+                ${isEditing ? `
+                  <div class="flex items-center gap-1.5 mt-1">
+                    <input id="edit-input-${item.id}" type="text" value="${item.text.replace(/"/g, '&quot;')}"
+                      onkeydown="if(event.key==='Enter'){saveEditTodo('${item.id}')}else if(event.key==='Escape'){cancelEditTodo()}"
+                      class="flex-1 px-2.5 py-1 rounded-lg bg-paper border border-persimmon text-sm text-ink focus:outline-none" />
+                    <button onclick="saveEditTodo('${item.id}')" class="px-2.5 py-1 rounded-lg bg-sage text-white text-xs font-medium shrink-0">儲存</button>
+                    <button onclick="cancelEditTodo()" class="px-2 py-1 rounded-lg bg-sand text-slateink text-xs shrink-0">取消</button>
+                  </div>
+                ` : `
+                  <p onclick="startEditTodo('${item.id}')" class="text-sm text-ink leading-snug cursor-pointer hover:text-persimmon transition break-words ${item.done ? 'line-through text-muted' : ''}" title="點擊文字即可編輯">
+                    ${item.text}
+                  </p>
+                `}
+              </div>
+            </div>
+
+            ${!isEditing ? `
+              <div class="flex items-center gap-1 shrink-0">
+                <button onclick="startEditTodo('${item.id}')" class="p-1.5 rounded-lg text-slateink hover:text-ink hover:bg-sand transition" title="編輯">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                </button>
+                <button onclick="deleteTodo('${item.id}')" class="p-1.5 rounded-lg text-slateink hover:text-persimmon hover:bg-persimmon-light transition" title="刪除">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                </button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== 渲染與操作行李清單（純畫線模式，無誤刪風險） ====================
+    function handleAddPacking(e) {
+      e.preventDefault();
+      const input = document.getElementById('new-pack-input');
+      const catSelect = document.getElementById('new-pack-cat');
+      const text = input.value.trim();
+      if (!text) return;
+
+      packing.push({
+        id: 'p_' + Date.now(),
+        cat: catSelect.value,
+        text: text,
+        packed: false
+      });
+      input.value = '';
+      savePacking();
+      renderPacking();
+      showToast('已加入行李清單');
+    }
+
+    function togglePacking(id) {
+      const item = packing.find(p => p.id === id);
+      if (item) {
+        item.packed = !item.packed;
+        savePacking();
+        renderPacking();
+      }
+    }
+
+    function uncheckAllPacking() {
+      packing.forEach(p => { p.packed = false; });
+      savePacking();
+      renderPacking();
+      showToast('已全部取消畫線，可重新檢查打包！');
+    }
+
+    function toggleHidePacked() {
+      hidePackedItems = !hidePackedItems;
+      const btn = document.getElementById('btn-hide-packed');
+      if (hidePackedItems) {
+        btn.textContent = '👁️ 顯示全部項目';
+        btn.classList.remove('bg-sand', 'text-ink');
+        btn.classList.add('bg-ink', 'text-paper');
+      } else {
+        btn.textContent = '👁️ 隱藏已打包';
+        btn.classList.remove('bg-ink', 'text-paper');
+        btn.classList.add('bg-sand', 'text-ink');
+      }
+      renderPacking();
+    }
+
+    function renderPacking() {
+      const container = document.getElementById('packing-categories');
+      const packedCount = packing.filter(p => p.packed).length;
+      const total = packing.length;
+      const pct = total === 0 ? 0 : Math.round((packedCount / total) * 100);
+
+      document.getElementById('packing-progress-text').textContent = `已打包 ${packedCount} / ${total} 項 (${pct}%)`;
+      document.getElementById('packing-progress-bar').style.width = `${pct}%`;
+
+      const categories = [
+        { name: '證件與金融', icon: '🛂', accent: 'text-indigo' },
+        { name: '電子與網卡', icon: '🔌', accent: 'text-ochre' },
+        { name: '衣物與3月底保暖', icon: '🧥', accent: 'text-persimmon' },
+        { name: '洗漱與常備藥', icon: '🧴', accent: 'text-sage' },
+        { name: '韓國旅行神物', icon: '✨', accent: 'text-persimmon' }
+      ];
+
+      container.innerHTML = categories.map(cat => {
+        const allCatItems = packing.filter(p => p.cat === cat.name);
+        const catDone = allCatItems.filter(i => i.packed).length;
+        const visibleItems = hidePackedItems ? allCatItems.filter(i => !i.packed) : allCatItems;
+
+        return `
+          <div class="bg-card border border-hairline rounded-2xl p-4 sm:p-5 shadow-zine flex flex-col">
+            <div class="flex items-center justify-between pb-3 mb-3 border-b border-hairline">
+              <h3 class="font-serif font-bold text-base text-ink flex items-center gap-2">
+                <span>${cat.icon}</span>
+                <span>${cat.name}</span>
+              </h3>
+              <span class="font-num text-xs font-semibold ${cat.accent} bg-sand px-2.5 py-0.5 rounded-full">
+                ${catDone} / ${allCatItems.length}
+              </span>
+            </div>
+
+            <div class="space-y-2 flex-1">
+              ${visibleItems.length === 0 ? `
+                <p class="text-xs text-sage py-3 text-center bg-sage-light/40 rounded-xl">🎉 本分類物品已全數打包完成！</p>
+              ` : visibleItems.map(item => `
+                <label class="flex items-start gap-2.5 p-1.5 -mx-1.5 rounded-xl cursor-pointer select-none transition hover:bg-sand/50 ${item.packed ? 'opacity-65' : ''}">
+                  <input type="checkbox" ${item.packed ? 'checked' : ''} onchange="togglePacking('${item.id}')" class="custom-checkbox mt-0.5" />
+                  <span class="text-xs sm:text-sm leading-snug transition ${item.packed ? 'line-through decoration-persimmon/70 decoration-2 text-muted' : 'text-ink'}">
+                    ${item.text}
+                  </span>
+                </label>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== 渲染實用錦囊＆韓文卡 ====================
+    function renderTipsAndPhrases() {
+      // 1. 溝通短句卡
+      const phraseContainer = document.getElementById('phrase-cards');
+      phraseContainer.innerHTML = PHRASES_DATA.map(p => `
+        <div class="bg-paper border border-hairline rounded-xl p-3 flex items-center justify-between gap-2 hover:border-persimmon/50 transition">
+          <div class="min-w-0">
+            <p class="text-xs text-slateink">${p.zh}</p>
+            <p class="font-kr font-bold text-sm sm:text-base text-ink mt-0.5 truncate">${p.kr}</p>
+            <p class="font-num text-[11px] text-muted">${p.sub}</p>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button onclick="openKrModal('${p.zh.replace(/'/g, "\\'")}', '${p.kr.replace(/'/g, "\\'")}')"
+              class="px-2.5 py-1.5 rounded-lg bg-sand text-ink text-xs font-medium hover:bg-hairline transition" title="放大顯示給店員看">
+              放大
+            </button>
+            <button onclick="copyKorean('${p.kr.replace(/'/g, "\\'")}', '${p.zh.replace(/'/g, "\\'")}')"
+              class="px-2.5 py-1.5 rounded-lg bg-persimmon-light text-persimmon text-xs font-medium hover:bg-persimmon hover:text-white transition" title="複製韓文">
+              複製
+            </button>
+          </div>
+        </div>
+      `).join('');
+
+      // 2. 全行程韓文地名彙整總表
+      const allPlaces = [];
+      const seenKr = new Set();
+      ITINERARY_DATA.forEach(day => {
+        day.events.forEach(ev => {
+          (ev.places || []).forEach(pl => {
+            if (!seenKr.has(pl.kr)) {
+              seenKr.add(pl.kr);
+              allPlaces.push({ ...pl, dayDate: day.date, city: day.cityLabel });
+            }
+          });
+        });
+      });
+
+      const locGrid = document.getElementById('all-locations-grid');
+      locGrid.innerHTML = allPlaces.map(pl => `
+        <button onclick="copyKorean('${pl.kr.replace(/'/g, "\\'")}', '${pl.zh.replace(/'/g, "\\'")}')"
+          class="kr-chip text-left p-2.5 rounded-xl bg-paper hover:bg-sand border border-hairline flex items-center justify-between gap-2 transition group">
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5 text-[10px] text-muted font-num">
+              <span>${pl.city}</span>
+              <span>·</span>
+              <span>${pl.dayDate}</span>
+            </div>
+            <p class="text-xs font-medium text-slateink truncate">${pl.zh}</p>
+            <p class="font-kr text-xs sm:text-sm font-bold text-ink truncate">${pl.kr}</p>
+          </div>
+          <span class="text-[11px] text-persimmon opacity-80 group-hover:opacity-100 shrink-0 font-medium">複製</span>
+        </button>
+      `).join('');
+    }
+
+    // ==================== 更新頂部徽章數字 ====================
+    function updateBadges() {
+      const pendingTodos = todos.filter(t => !t.done).length;
+      document.getElementById('todo-badge').textContent = pendingTodos;
+
+      const packed = packing.filter(p => p.packed).length;
+      const pct = packing.length === 0 ? 0 : Math.round((packed / packing.length) * 100);
+      document.getElementById('packing-badge').textContent = `${pct}%`;
+    }
+
+    // ==================== 初始化啟動 ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderItinerary();
+      renderTodos();
+      renderPacking();
+      renderTipsAndPhrases();
+      updateBadges();
+    });
+  </script>
+</body>
+</html>
