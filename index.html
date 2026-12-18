@@ -138,6 +138,36 @@
     </div>
   </div>
 
+  <!-- 自訂刪除確認彈窗 -->
+  <div id="delete-modal" onclick="closeDeleteModal()" class="fixed inset-0 z-50 bg-ink/55 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="bg-card border border-hairline rounded-3xl max-w-sm w-full p-5 sm:p-6 shadow-float space-y-4">
+      <div class="flex items-center gap-3 text-hanbok">
+        <div class="w-9 h-9 rounded-full bg-hanbok-light flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+        </div>
+        <div>
+          <span class="text-[10px] font-num tracking-widest uppercase font-bold block">CONFIRM DELETE</span>
+          <h3 class="font-bold text-base sm:text-lg text-ink">確定要刪除此項目嗎？</h3>
+        </div>
+      </div>
+
+      <div class="bg-paper border border-hairline rounded-xl p-3">
+        <p id="delete-modal-text" class="text-xs sm:text-sm text-ink font-medium break-words leading-relaxed"></p>
+      </div>
+
+      <p class="text-xs text-slateink">刪除後將從清單中移除。</p>
+
+      <div class="flex items-center justify-end gap-2 pt-1">
+        <button onclick="closeDeleteModal()" class="px-4 py-2 rounded-xl bg-cloud text-slateink hover:text-ink text-xs sm:text-sm font-semibold transition">
+          取消
+        </button>
+        <button onclick="confirmDeleteItem()" class="px-4 py-2 rounded-xl bg-hanbok text-white hover:bg-hanbok/90 text-xs sm:text-sm font-semibold transition shadow-soft">
+          確定刪除
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- 頂部韓系刊頭 Header -->
   <header class="sticky top-0 z-40 bg-paper/90 backdrop-blur-lg border-b border-hairline">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 pt-3.5 pb-2">
@@ -228,7 +258,7 @@
               <span class="w-2 h-2 rounded-full bg-busan"></span>
               <span>BUSAN STAY · 3/24 – 3/27 (3晚)</span>
             </div>
-            <p class="font-bold text-sm sm:text-base text-ink">Haerium Hotel (<span class="font-kr">해리움호텔</span>)</p>
+            <p class="font-bold text-sm sm:text-base text-ink">Haerium Hotel</p>
             <p class="text-xs text-slateink mt-0.5">離海雲臺車站 (<span class="font-kr">해운대역</span>) 走路約 3 分鐘</p>
           </div>
           <button onclick="copyKorean('해리움호텔', 'Haerium Hotel')" class="kr-chip shrink-0 px-3 py-2 rounded-xl bg-busan-light text-busan text-xs font-kr font-bold hover:bg-busan hover:text-white transition flex items-center gap-1.5" title="複製韓文飯店名">
@@ -269,7 +299,6 @@
           <div>
             <span class="text-[11px] font-num tracking-widest text-hanbok uppercase font-bold">PRE-TRIP CHECKLIST</span>
             <h2 class="text-lg sm:text-xl font-bold text-ink mt-0.5">行前須完成事項</h2>
-            <p class="text-xs text-slateink mt-0.5">可自由新增、點擊文字修改或刪除項目，進度會自動儲存在瀏覽器中。</p>
           </div>
           <div class="flex items-center gap-2 self-start sm:self-center">
             <span id="todo-summary-text" class="text-xs font-num font-bold px-3 py-1.5 rounded-full bg-seoul-light text-seoul">已完成 0 / 0</span>
@@ -304,14 +333,14 @@
       <div id="todo-list" class="space-y-2.5"></div>
     </section>
 
-    <!-- ==================== 分頁 3：行李必帶物品 ==================== -->
+    <!-- ==================== 分頁 3：行李清單 ==================== -->
     <section id="panel-packing" class="tab-panel hidden space-y-5">
       <div class="bg-card border border-hairline rounded-2xl p-4 sm:p-5 shadow-soft">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
           <div>
             <span class="text-[11px] font-num tracking-widest text-busan uppercase font-bold">PACKING ESSENTIALS · MARCH SPRING</span>
-            <h2 class="text-lg sm:text-xl font-bold text-ink mt-0.5">行李必帶物品清單</h2>
-            <p class="text-xs text-slateink mt-0.5">點擊項目即可畫線標記「已裝箱」，回程收行李時可一鍵全部取消畫線重新核對。</p>
+            <h2 class="text-lg sm:text-xl font-bold text-ink mt-0.5">行李清單</h2>
+            <p class="text-xs text-slateink mt-0.5">點擊項目即可畫線標記，回程收行李時可全部取消畫線重新核對。</p>
           </div>
           <div class="flex flex-wrap items-center gap-2 self-start sm:self-center">
             <button onclick="toggleHidePacked()" id="btn-hide-packed" class="text-xs px-3 py-1.5 rounded-full bg-cloud text-ink hover:bg-hairline font-semibold transition">
@@ -319,6 +348,9 @@
             </button>
             <button onclick="uncheckAllPacking()" class="text-xs px-3 py-1.5 rounded-full bg-hanbok-light text-hanbok hover:bg-hanbok hover:text-white font-semibold transition" title="將所有項目取消畫線">
               ↺ 全部取消畫線
+            </button>
+            <button onclick="resetPacking()" class="text-xs text-muted hover:text-hanbok underline underline-offset-4 px-2 py-1 transition" title="恢復預設清單">
+              重設預設
             </button>
           </div>
         </div>
@@ -339,7 +371,7 @@
             <option value="電子與網卡">🔌 電子與網卡</option>
             <option value="衣物與3月底保暖">🧥 衣物與3月底保暖</option>
             <option value="洗漱與常備藥">🧴 洗漱與常備藥</option>
-            <option value="韓國旅行神物">✨ 韓國旅行神物</option>
+            <option value="旅行神物">✨ 旅行神物</option>
           </select>
           <input id="new-pack-input" type="text" placeholder="新增自訂行李物品（例如：隱形眼鏡、拍立得...）" required
             class="flex-1 px-3.5 py-2.5 rounded-xl bg-paper border border-hairline text-sm text-ink placeholder:text-muted focus:outline-none focus:border-busan" />
@@ -358,8 +390,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-hairline">
           <div>
             <span class="text-[11px] font-num tracking-widest text-butter uppercase font-bold">SHOPPING WISHLIST</span>
-            <h2 class="text-lg sm:text-xl font-bold text-ink mt-0.5">伴手禮 ＆ 購物清單</h2>
-            <p class="text-xs text-slateink mt-0.5">可自由新增、勾選畫線標記已購入，點擊右側圖示可修改或刪除。</p>
+            <h2 class="text-lg sm:text-xl font-bold text-ink mt-0.5">購物清單</h2>
           </div>
           <div class="flex items-center gap-2 self-start sm:self-center">
             <span id="shopping-summary-text" class="text-xs font-num font-bold px-3 py-1.5 rounded-full bg-butter-light text-butter">已購入 0 / 0</span>
@@ -860,48 +891,50 @@
       { id: 't2', tag: '證件簽證', text: '確認 2027 年韓國 K-ETA 最新規定（若無延長免簽需於出發前 72 小時上官網申請）', done: false },
       { id: 't3', tag: '證件簽證', text: '填寫韓國電子入境卡 e-Arrival Card（出發前 72 小時內於官網免費填報）', done: false },
       { id: 't4', tag: '交通票券', text: '訂購 3/24 上午「首爾站 ➔ 釜山站」KTX 高鐵車票（出發前 1 個月開放預訂）', done: false },
-      { id: 't5', tag: '交通票券', text: '購買 Visit Busan Pass 釜山通行證（推薦買 48 小時版，3/25 早上啟用）', done: false },
-      { id: 't6', tag: '網路金融', text: '購買韓國上網 eSIM / SIM 卡（建議挑選附韓國門號方案，方便餐廳候位排隊）', done: false },
-      { id: 't7', tag: '網路金融', text: '兌換適量韓元現金（廣藏市場、望遠市場、海雲臺市場小吃與 T-money 加值使用）', done: false },
-      { id: 't8', tag: '其他備忘', text: '投保海外旅遊平安險 ＋ 旅遊不便險', done: false },
-      { id: 't9', tag: 'App準備', text: '下載必備 App：Naver Map、Kakao T、Papago 翻譯、Visit Busan Pass App', done: false },
-      { id: 't10', tag: 'App準備', text: '截圖存好首爾飯店與釜山 Haerium Hotel 的「韓文地址與電話」', done: false }
+      { id: 't5', tag: '交通票券', text: '購買 Visit Busan Pass 釜山通行證（3/25 早上啟用）', done: false },
+      { id: 't6', tag: '網路金融', text: '購買韓國上網 eSIM / SIM 卡', done: false },
+      { id: 't7', tag: '網路金融', text: '兌換適量韓元現金（小吃與 T-money 加值使用）', done: false },
+      { id: 't8', tag: '其他備忘', text: '投保海外旅遊平安險', done: false },
+      { id: 't9', tag: 'App準備', text: '註冊  T-money (各自手機都要有)', done: false },
+      { id: 't10', tag: 'App準備', text: '註冊 Kakao T 計程車', done: false },
+      { id: 't11', tag: 'App準備', text: '事先報到登機', done: false },
+      { id: 't12', tag: 'App準備', text: '截圖機票、飯店資訊、Klook 憑證', done: false },
     ];
 
     // ==================== 3. 預設行李清單 ====================
     const DEFAULT_PACKING = [
-      { id: 'p1', cat: '證件與金融', text: '護照正本（現場退稅必備，務必隨身帶！）', packed: false },
+      { id: 'p1', cat: '證件與金融', text: '護照', packed: false },
       { id: 'p2', cat: '證件與金融', text: '身分證 ＆ 健保卡', packed: false },
-      { id: 'p3', cat: '證件與金融', text: '台幣 ＆ 韓元現金（廣藏/望遠市場小吃攤收現金）', packed: false },
-      { id: 'p4', cat: '證件與金融', text: '海外高回饋實體信用卡（至少 2 張不同發卡組織）', packed: false },
-      { id: 'p5', cat: '證件與金融', text: '電子機票、飯店訂房確認單、KTX 車票憑證截圖', packed: false },
-      { id: 'p6', cat: '證件與金融', text: 'T-money / WOWPASS 交通卡', packed: false },
-      { id: 'p7', cat: '電子與網卡', text: '行動電源（⚠️ 須標示 Wh 容量、嚴禁託運、必須隨身攜帶）', packed: false },
-      { id: 'p8', cat: '電子與網卡', text: '韓國雙圓孔轉接頭（220V 兩圓腳插頭，建議帶 2 個）', packed: false },
-      { id: 'p9', cat: '電子與網卡', text: '手機充電線 ＆ 多孔 USB 充電器', packed: false },
-      { id: 'p10', cat: '電子與網卡', text: '韓國上網 eSIM QR Code 截圖或實體網卡 ＋ SIM 卡針', packed: false },
-      { id: 'p11', cat: '衣物與3月底保暖', text: '防風外套或輕羽絨（漢江公園、海雲臺/廣安里夜晚海風冷）', packed: false },
-      { id: 'p12', cat: '衣物與3月底保暖', text: '洋蔥式穿搭上衣（長袖薄針織、大學T、內搭發熱衣）', packed: false },
-      { id: 'p13', cat: '衣物與3月底保暖', text: '好走的運動鞋 / 休閒鞋（每天步數 1.5–2 萬步起跳）', packed: false },
-      { id: 'p14', cat: '衣物與3月底保暖', text: '換洗衣物 ＆ 貼身衣物', packed: false },
-      { id: 'p15', cat: '衣物與3月底保暖', text: '乾淨襪子（Spa Land 汗蒸幕與部分韓式餐廳需脫鞋）', packed: false },
-      { id: 'p16', cat: '衣物與3月底保暖', text: '太陽眼鏡 ＆ 遮陽帽（海岸列車、白天拍照好用）', packed: false },
-      { id: 'p17', cat: '洗漱與常備藥', text: '牙刷 ＆ 牙膏（⚠️ 韓國環保法規飯店不免費提供一次性牙刷牙膏）', packed: false },
-      { id: 'p18', cat: '洗漱與常備藥', text: '個人常備藥（腸胃藥、止痛藥、暈車藥 — 吃生章魚/海鮮備用）', packed: false },
-      { id: 'p19', cat: '洗漱與常備藥', text: '高保濕乳液 ＆ 護唇膏（3 月韓國空氣非常乾燥）', packed: false },
+      { id: 'p3', cat: '證件與金融', text: '台幣 ＆ 美元現金', packed: false },
+      { id: 'p4', cat: '證件與金融', text: '信用卡（至少 2 張不同發卡組織）', packed: false },
+      { id: 'p5', cat: '證件與金融', text: '電子機票、訂房確認單、KTX 車票憑證截圖', packed: false },
+      { id: 'p6', cat: '電子與網卡', text: '行動電源', packed: false },
+      { id: 'p7', cat: '電子與網卡', text: '韓國雙圓孔轉接頭（220V 兩圓腳插頭）', packed: false },
+      { id: 'p8', cat: '電子與網卡', text: '延長線', packed: false },
+      { id: 'p9', cat: '電子與網卡', text: '手機充電頭+線', packed: false },
+      { id: 'p10', cat: '電子與網卡', text: '韓國上網 eSIM', packed: false },
+      { id: 'p11', cat: '衣物與3月底保暖', text: '防風外套或輕羽絨', packed: false },
+      { id: 'p12', cat: '衣物與3月底保暖', text: '洋蔥式穿搭上衣', packed: false },
+      { id: 'p13', cat: '衣物與3月底保暖', text: '內衣褲、睡衣褲', packed: false },
+      { id: 'p14', cat: '衣物與3月底保暖', text: '襪子', packed: false },
+      { id: 'p15', cat: '衣物與3月底保暖', text: '帽子', packed: false },
+      { id: 'p16', cat: '衣物與3月底保暖', text: '太陽眼鏡', packed: false },
+      { id: 'p17', cat: '洗漱與常備藥', text: '牙刷 ＆ 牙膏', packed: false },
+      { id: 'p18', cat: '洗漱與常備藥', text: '個人常備藥（腸胃藥、止痛藥、暈車藥）', packed: false },
+      { id: 'p19', cat: '洗漱與常備藥', text: '高保濕乳液 ＆ 護唇膏', packed: false },
       { id: 'p20', cat: '洗漱與常備藥', text: '洗面乳、卸妝用品 ＆ 個人保養品', packed: false },
-      { id: 'p21', cat: '韓國旅行神物', text: '輕便折疊購物袋（樂天超市、Olive Young 掃貨必備）', packed: false },
-      { id: 'p22', cat: '韓國旅行神物', text: '暖暖包（⚠️ 回程韓國機場規定所有暖暖包皆禁止託運，須手提）', packed: false },
-      { id: 'p23', cat: '韓國旅行神物', text: '夾鏈袋 / 壓縮收納袋（裝戰利品與液體保養品防漏）', packed: false },
-      { id: 'p24', cat: '韓國旅行神物', text: '輕便摺疊雨傘', packed: false }
+      { id: 'p21', cat: '旅行神物', text: '購物袋', packed: false },
+      { id: 'p22', cat: '旅行神物', text: '暖暖包（⚠️ 回程韓國機場規定須手提）', packed: false },
+      { id: 'p23', cat: '旅行神物', text: '衛生紙', packed: false },
+      { id: 'p24', cat: '旅行神物', text: '濕紙巾', packed: false }
     ];
 
     // ==================== 4. 預設購物清單 ====================
     const DEFAULT_SHOPPING = [
-      { id: 's1', tag: '零食伴手禮', text: 'Binch 巧克力餅乾 / HBAF 杏仁果', done: false },
-      { id: 's2', tag: '零食伴手禮', text: '海苔酥 / 韓國草莓', done: false },
-      { id: 's3', tag: '美妝保養', text: 'Olive Young 面膜 / 爽膚棉片', done: false },
-      { id: 's4', tag: '服飾小物', text: 'Marithe / emis / Mardi 潮牌服飾', done: false }
+      { id: 's1', tag: '零食伴手禮', text: '可頌餅乾', done: false },
+      { id: 's2', tag: '零食伴手禮', text: '海苔', done: false },
+      { id: 's3', tag: '美妝保養', text: 'Market O 布朗尼', done: false },
+      { id: 's4', tag: '服飾小物', text: '魷魚餅乾', done: false }
     ];
 
     // ==================== 5. 實用韓文隨身卡資料 ====================
@@ -919,7 +952,7 @@
     // ==================== 狀態管理與 LocalStorage ====================
     const STORAGE_KEYS = {
       TODOS: 'kr_zine_2027_todos_v1',
-      PACKING: 'kr_zine_2027_packing_v1',
+      PACKING: 'kr_zine_2027_packing_v2',
       SHOPPING: 'kr_zine_2027_shopping_v1'
     };
 
@@ -931,7 +964,65 @@
     let currentShopFilter = 'all';
     let editingTodoId = null;
     let editingShopId = null;
+    let editingPackId = null;
     let hidePackedItems = false;
+    let pendingDeleteTarget = null; // 紀錄目前要刪除哪一筆（todo / packing / shopping）
+
+    function openDeleteModal(type, id) {
+      let item = null;
+      if (type === 'todo') item = todos.find(t => t.id === id);
+      else if (type === 'packing') item = packing.find(p => p.id === id);
+      else if (type === 'shopping') item = shopping.find(s => s.id === id);
+      if (!item) return;
+
+      pendingDeleteTarget = { type, id };
+      document.getElementById('delete-modal-text').textContent = item.text;
+      const modal = document.getElementById('delete-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeDeleteModal() {
+      pendingDeleteTarget = null;
+      const modal = document.getElementById('delete-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmDeleteItem() {
+      if (!pendingDeleteTarget) return;
+      const { type, id } = pendingDeleteTarget;
+
+      if (type === 'todo') {
+        todos = todos.filter(t => t.id !== id);
+        if (editingTodoId === id) editingTodoId = null;
+        saveTodos();
+        renderTodos();
+        showToast('已刪除該待辦項目');
+      } else if (type === 'packing') {
+        packing = packing.filter(p => p.id !== id);
+        if (editingPackId === id) editingPackId = null;
+        savePacking();
+        renderPacking();
+        showToast('已刪除該行李項目');
+      } else if (type === 'shopping') {
+        shopping = shopping.filter(s => s.id !== id);
+        if (editingShopId === id) editingShopId = null;
+        saveShopping();
+        renderShopping();
+        showToast('已刪除該購物項目');
+      }
+
+      closeDeleteModal();
+    }
+
+    function resetPacking() {
+      packing = JSON.parse(JSON.stringify(DEFAULT_PACKING));
+      editingPackId = null;
+      savePacking();
+      renderPacking();
+      showToast('已恢復為預設行李清單');
+    }
 
     function saveTodos() {
       localStorage.setItem(STORAGE_KEYS.TODOS, JSON.stringify(todos));
@@ -1266,7 +1357,7 @@
                 <button onclick="startEditTodo('${item.id}')" class="p-1.5 rounded-lg text-slateink hover:text-seoul hover:bg-seoul-light transition" title="編輯">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                 </button>
-                <button onclick="deleteTodo('${item.id}')" class="p-1.5 rounded-lg text-slateink hover:text-hanbok hover:bg-hanbok-light transition" title="刪除">
+                <button onclick="openDeleteModal('todo', '${item.id}')" class="p-1.5 rounded-lg text-slateink hover:text-hanbok hover:bg-hanbok-light transition" title="刪除">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                 </button>
               </div>
@@ -1417,7 +1508,7 @@
                 <button onclick="startEditShopping('${item.id}')" class="p-1.5 rounded-lg text-slateink hover:text-seoul hover:bg-seoul-light transition" title="編輯">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                 </button>
-                <button onclick="deleteShopping('${item.id}')" class="p-1.5 rounded-lg text-slateink hover:text-hanbok hover:bg-hanbok-light transition" title="刪除">
+                <button onclick="openDeleteModal('shopping', '${item.id}')" class="p-1.5 rounded-lg text-slateink hover:text-hanbok hover:bg-hanbok-light transition" title="刪除">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                 </button>
               </div>
@@ -1456,6 +1547,44 @@
       }
     }
 
+    function startEditPacking(id) {
+      editingPackId = id;
+      renderPacking();
+      const inputEl = document.getElementById(`edit-pack-input-${id}`);
+      if (inputEl) {
+        inputEl.focus();
+        inputEl.setSelectionRange(inputEl.value.length, inputEl.value.length);
+      }
+    }
+
+    function saveEditPacking(id) {
+      const inputEl = document.getElementById(`edit-pack-input-${id}`);
+      if (inputEl) {
+        const newText = inputEl.value.trim();
+        if (newText) {
+          const item = packing.find(p => p.id === id);
+          if (item) item.text = newText;
+          savePacking();
+          showToast('已更新行李項目');
+        }
+      }
+      editingPackId = null;
+      renderPacking();
+    }
+
+    function cancelEditPacking() {
+      editingPackId = null;
+      renderPacking();
+    }
+
+    function deletePacking(id) {
+      packing = packing.filter(p => p.id !== id);
+      if (editingPackId === id) editingPackId = null;
+      savePacking();
+      renderPacking();
+      showToast('已刪除該行李項目');
+    }
+
     function uncheckAllPacking() {
       packing.forEach(p => { p.packed = false; });
       savePacking();
@@ -1492,7 +1621,7 @@
         { name: '電子與網卡', icon: '🔌', accent: 'text-butter' },
         { name: '衣物與3月底保暖', icon: '🧥', accent: 'text-hanbok' },
         { name: '洗漱與常備藥', icon: '🧴', accent: 'text-busan' },
-        { name: '韓國旅行神物', icon: '✨', accent: 'text-seoul' }
+        { name: '旅行神物', icon: '✨', accent: 'text-seoul' }
       ];
 
       container.innerHTML = categories.map(cat => {
@@ -1515,14 +1644,40 @@
             <div class="space-y-2 flex-1">
               ${visibleItems.length === 0 ? `
                 <p class="text-xs text-busan py-3 text-center bg-busan-light/50 rounded-xl font-medium">🎉 本分類物品已全數打包完成！</p>
-              ` : visibleItems.map(item => `
-                <label class="flex items-center gap-2.5 p-1.5 -mx-1.5 rounded-xl cursor-pointer select-none transition hover:bg-cloud/70 ${item.packed ? 'opacity-65' : ''}">
-                  <input type="checkbox" ${item.packed ? 'checked' : ''} onchange="togglePacking('${item.id}')" class="custom-checkbox" />
-                  <span class="text-xs sm:text-sm leading-snug transition ${item.packed ? 'line-through decoration-hanbok/70 decoration-2 text-muted' : 'text-ink'}">
-                    ${item.text}
-                  </span>
-                </label>
-              `).join('')}
+              ` : visibleItems.map(item => {
+                const isEditing = editingPackId === item.id;
+                return `
+                  <div class="flex items-center justify-between gap-2 p-1.5 -mx-1.5 rounded-xl transition hover:bg-cloud/70 ${item.packed ? 'opacity-65' : ''}">
+                    <div class="flex items-center gap-2.5 flex-1 min-w-0">
+                      <input type="checkbox" ${item.packed ? 'checked' : ''} onchange="togglePacking('${item.id}')" class="custom-checkbox" />
+                      ${isEditing ? `
+                        <div class="flex-1 flex flex-wrap items-center gap-1.5">
+                          <input id="edit-pack-input-${item.id}" type="text" value="${item.text.replace(/"/g, '&quot;')}"
+                            onkeydown="if(event.key==='Enter'){saveEditPacking('${item.id}')}else if(event.key==='Escape'){cancelEditPacking()}"
+                            class="flex-1 min-w-[120px] px-2.5 py-1 rounded-lg bg-paper border border-busan text-xs sm:text-sm text-ink focus:outline-none" />
+                          <button onclick="saveEditPacking('${item.id}')" class="px-2.5 py-1 rounded-lg bg-busan text-white text-xs font-semibold shrink-0">儲存</button>
+                          <button onclick="cancelEditPacking()" class="px-2 py-1 rounded-lg bg-cloud text-slateink text-xs shrink-0">取消</button>
+                        </div>
+                      ` : `
+                        <span onclick="togglePacking('${item.id}')" class="flex-1 text-xs sm:text-sm leading-snug cursor-pointer select-none break-words transition ${item.packed ? 'line-through decoration-hanbok/70 decoration-2 text-muted' : 'text-ink'}">
+                          ${item.text}
+                        </span>
+                      `}
+                    </div>
+
+                    ${!isEditing ? `
+                      <div class="flex items-center gap-0.5 shrink-0">
+                        <button onclick="startEditPacking('${item.id}')" class="p-1.5 rounded-lg text-slateink hover:text-seoul hover:bg-seoul-light transition" title="編輯行李項目">
+                          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                        </button>
+                        <button onclick="openDeleteModal('packing', '${item.id}')" class="p-1.5 rounded-lg text-slateink hover:text-hanbok hover:bg-hanbok-light transition" title="刪除此行李項目">
+                          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                        </button>
+                      </div>
+                    ` : ''}
+                  </div>
+                `;
+              }).join('')}
             </div>
           </div>
         `;
